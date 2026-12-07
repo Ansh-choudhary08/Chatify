@@ -3,6 +3,7 @@ import { persist } from "zustand/middleware";
 
 import { axiosInstance } from "../lib/axios";
 import { useAuthStore } from "./useAuthStore";
+import { playNotificationSound } from "../lib/sound";
 import toast from "react-hot-toast";
 
 export const useChatStore = create(
@@ -80,18 +81,22 @@ export const useChatStore = create(
         }
       },
 
-      subscribeToMessages: (userId) => {
-        if (!userId) return;
-
+      subscribeToMessages: () => {
         const socket = useAuthStore.getState().socket;
         if (!socket) return;
 
         socket.off("newMessage");
         socket.on("newMessage", (newMessage) => {
-          // if im not the receiver don't do anything just return
-          if (String(newMessage.senderId) !== String(userId)) return;
+          const authUser = useAuthStore.getState().authUser;
+          if (authUser && String(newMessage.senderId) === String(authUser._id)) return;
 
-          set({ messages: [...get().messages, newMessage] });
+          if (String(newMessage.senderId) === String(get().activeConversationId)) {
+            set({ messages: [...get().messages, newMessage] });
+          }
+
+          if (get().isSoundEnabled) {
+            playNotificationSound();
+          }
 
           get().getConversations();
         });

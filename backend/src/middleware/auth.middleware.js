@@ -1,5 +1,6 @@
-import { getAuth } from "@clerk/express";
+import { clerkClient, getAuth } from "@clerk/express";
 import User from "../models/user.model.js";
+import { syncClerkUserToDB } from "../lib/syncClerkUser.js";
 
 export async function protectRoute(req, res, next) {
   try {
@@ -10,11 +11,12 @@ export async function protectRoute(req, res, next) {
       return;
     }
 
-    const user = await User.findOne({ clerkId: userId });
+    let user = await User.findOne({ clerkId: userId });
 
+    // Auto-sync user from Clerk if the webhook hasn't synced them into this database yet.
     if (!user) {
-      res.status(404).json({ message: "User profile is not synced yet" });
-      return;
+      const clerkUser = await clerkClient.users.getUser(userId);
+      user = await syncClerkUserToDB(clerkUser);
     }
 
     req.user = user;

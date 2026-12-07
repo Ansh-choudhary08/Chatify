@@ -1,452 +1,218 @@
-<<<<<<< HEAD
 # 💬 Chatify
 
-> A real-time full-stack chat application that enables users to communicate through instant messaging with authentication, online user status, and a responsive chat interface.
+![Chatify Screenshot](/frontend/public/screenshot-for-readme.png)
 
-## 📌 Overview
-
-**Chatify** is a full-stack real-time messaging application built using the **MERN stack**.
-
-The application provides users with a secure platform to register, log in, view other users, see online status, and exchange messages in real time.
-
-The project demonstrates practical implementation of:
-
-- Authentication and authorization
-- RESTful APIs
-- Real-time communication
-- Database integration
-- Secure cookies
-- Rate limiting
-- Production deployment
-- Frontend-backend integration
-=======
-# 💬 Full Stack Real-Time Chat App 🚀
-
-![Demo App](/frontend/public/screenshot-for-readme.png)
-
----
-
-## ✨ Highlights:
-
-- 💬 Full Stack Real-Time Chat Application built from scratch
-- ⚛️ Frontend with React, Tailwind CSS & Hero UI
-- 🚀 Backend with Node.js & Express.js
-- 🔐 Authentication with Clerk
-- 🗄️ MongoDB Database Integration
-- ⚡ Real-Time Messaging with Socket.io
-- 🟢 Online User Presence Tracking
-- 🖼️ Image & Video Sharing Support
-- 🎨 Light & Dark Mode
-- 🖌️ 13 Custom Wallpapers
-- 🌈 11 Beautiful Themes
-- ⌨️ Optional Keyboard Sound Effects
-- 🔌 Build Your Own WebSocket Server
-- 🚫 No Firebase or Supabase Required
-- 📤 Media Uploads & Optimization with ImageKit
-- 🔔 Webhooks Explained & Implemented
-- ⏰ Cron Jobs from Scratch
-- 🛡️ Express Middleware Deep Dive
-- 📁 File Uploads & Media Handling
-- 🌐 Deploy Your App with a Live URL
-- 🆓 100% Free Setup to Get Started
-- 📂 Full Source Code Included
-- 🎯 Resume-Ready Production-Style Project
-
----
-
-## 🧪 Environment Variables
-
-### Backend (`/backend`)
-
-```bash
-PORT=<your_port>
-
-NODE_ENV=<development_or_production>
-
-MONGO_URI=<your_mongodb_connection_string>
-
-CLERK_PUBLISHABLE_KEY=<your_clerk_publishable_key>
-CLERK_SECRET_KEY=<your_clerk_secret_key>
-CLERK_WEBHOOK_SIGNING_SECRET=<your_clerk_webhook_signing_secret>
-
-IMAGEKIT_PRIVATE_KEY=<your_imagekit_private_key>
-
-FRONTEND_URL=<your_frontend_url>
-```
-
-### Frontend (`/frontend`)
-
-```bash
-VITE_CLERK_PUBLISHABLE_KEY=<your_clerk_publishable_key>
-```
-
----
-
-## 🚀 Tech Stack
-
-### Frontend
-
-- React
-- Tailwind CSS
-- Hero UI
-- Zustand
-- Socket.io Client
-
-### Backend
-
-- Node.js
-- Express.js
-- MongoDB
-- Socket.io
-- Clerk
-- ImageKit
-
-### Deployment
-
-- Frontend: Render
-- Backend: Render
-- Database: MongoDB Atlas
->>>>>>> 15b50e4 (Add new features)
+> A full-stack real-time messaging application built with React, Node.js, Express, MongoDB, Socket.IO, Clerk authentication, and ImageKit media uploads.
 
 ---
 
 ## ✨ Features
 
-### 🔐 Authentication
-- User signup and login
-- Secure logout functionality
-- Authentication using cookies
-- Protected routes
-- Persistent authentication state
-
-### 💬 Real-Time Messaging
-- Send and receive messages instantly
-- Real-time message updates
-- Chat interface for one-to-one conversations
-- Message history
-
-### 🟢 Online User Status
-- Displays users who are currently online
-- Real-time online/offline status updates
-
-### 👤 User Profiles
-- User profile functionality
-- Profile information management
-- Update profile endpoint
-
-### 🛡️ Security
-- HTTP cookie-based authentication
-- API rate limiting
-- Protected backend routes
-- Environment variables for sensitive configuration
-
-### 📱 Responsive UI
-- Modern chat interface
-- Responsive layout
-- Sidebar for conversations/users
-- Clean messaging experience
+- **🔐 Authentication & User Sync (Clerk)**
+  - Sign up and sign in via Clerk (`@clerk/react` & `@clerk/express`)
+  - Real-time user sync via Clerk webhooks (`/api/webhooks/clerk`) plus automatic fallback sync in `protectRoute` so users are always synced into MongoDB even if a webhook was missed
+- **⚡ Real-Time Messaging (Socket.IO)**
+  - Instant one-to-one messaging with live conversation list updates
+  - Real-time online/offline user presence tracking
+- **🖼️ Media Sharing (ImageKit)**
+  - Upload and share images and videos (`multer` + `@imagekit/nodejs`)
+- **🔔 Sound & Notification Effects**
+  - Incoming message notification chime (Web Audio API) when sound is enabled
+  - Optional keyboard typing sound effects (`keystroke1.mp3` – `keystroke4.mp3`)
+  - Mute/unmute toggle persisted in `localStorage`
+- **🎨 Customizable UI**
+  - Light & Dark mode
+  - 11 HeroUI theme presets
+  - 13 custom chat wallpapers
+  - Responsive layout for mobile and desktop
+- **🐳 Production Ready**
+  - Multi-stage `Dockerfile` serving the built Vite SPA from Express
+  - Keep-alive cron job in production (`/health`)
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-- React.js
-- JavaScript
-- HTML5
-- CSS3
+- **React 19** + **Vite**
+- **Tailwind CSS v4** + **HeroUI (`@heroui/react`)**
+- **Zustand** (state management & persistence)
+- **Socket.IO Client**
+- **Axios**
+- **Clerk (`@clerk/react`)**
+- **Lucide React** & **React Hot Toast**
 
 ### Backend
-- Node.js
-- Express.js
-
-### Database
-- MongoDB
-- MongoDB Atlas
-
-### Real-Time Communication
-- Socket.IO
-
-### Authentication & Security
-- Cookies
-- Authentication middleware
-- Rate limiting
-
-### Tools & Deployment
-- Git
-- GitHub
-- Postman
-- Vercel
-- Render
+- **Node.js** + **Express 5**
+- **MongoDB** + **Mongoose**
+- **Socket.IO**
+- **Clerk (`@clerk/express` & `@clerk/backend`)**
+- **ImageKit (`@imagekit/nodejs`)** + **Multer**
+- **Cron**
 
 ---
 
-## 🏗️ Project Architecture
+## 📂 Project Structure
 
 ```text
-                         ┌──────────────────┐
-                         │      User        │
-                         └────────┬─────────┘
-                                  │
-                                  ▼
-                         ┌──────────────────┐
-                         │ React Frontend   │
-                         │                  │
-                         │ Chat UI          │
-                         │ Login / Signup   │
-                         │ User Sidebar     │
-                         └────────┬─────────┘
-                                  │
-                         HTTP / REST API
-                                  │
-                                  ▼
-                    ┌──────────────────────────┐
-                    │   Node.js + Express.js   │
-                    │         Backend          │
-                    │                          │
-                    │ Authentication           │
-                    │ User APIs                │
-                    │ Message APIs             │
-                    │ Rate Limiting            │
-                    └────────────┬─────────────┘
-                                 │
-                    ┌────────────┴────────────┐
-                    │                         │
-                    ▼                         ▼
-          ┌──────────────────┐      ┌──────────────────┐
-          │     MongoDB      │      │    Socket.IO     │
-          │                  │      │                  │
-          │ Users            │      │ Real-Time        │
-          │ Messages         │      │ Communication    │
-          └──────────────────┘      └──────────────────┘
-🔄 How It Works
-1. User Authentication
-
-The user creates an account or logs into an existing account.
-
-User
-  │
-  ▼
-Signup / Login
-  │
-  ▼
-Express API
-  │
-  ▼
-Authentication
-  │
-  ▼
-Secure Cookie
-  │
-  ▼
-Authenticated User
-2. Sending Messages
-User A
-  │
-  ▼
-Chat Interface
-  │
-  ▼
-Backend API
-  │
-  ▼
-Message Processing
-  │
-  ▼
-MongoDB
-  │
-  ▼
-Socket.IO
-  │
-  ▼
-User B receives message
-3. Online Users
-
-Socket.IO maintains real-time connections between users and allows the application to determine which users are currently online.
-
-📂 Project Structure
-Chatify/
-│
+chatify/
 ├── backend/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── lib/
-│   ├── server.js
-│   ├── package.json
-│   └── ...
-│
+│   ├── src/
+│   │   ├── controllers/
+│   │   │   ├── auth.controller.js
+│   │   │   └── message.controller.js
+│   │   ├── lib/
+│   │   │   ├── cron.js
+│   │   │   ├── db.js
+│   │   │   ├── imagekit.js
+│   │   │   ├── socket.js
+│   │   │   └── syncClerkUser.js
+│   │   ├── middleware/
+│   │   │   ├── auth.middleware.js
+│   │   │   └── upload.middleware.js
+│   │   ├── models/
+│   │   │   ├── message.model.js
+│   │   │   └── user.model.js
+│   │   ├── routes/
+│   │   │   ├── auth.route.js
+│   │   │   └── message.route.js
+│   │   ├── seeds/
+│   │   │   └── user.seed.js
+│   │   ├── webhooks/
+│   │   │   └── clerk.webhook.js
+│   │   └── index.js
+│   ├── .env
+│   └── package.json
 ├── frontend/
+│   ├── public/
+│   │   ├── sounds/                # keystroke1.mp3 - keystroke4.mp3
+│   │   ├── wallpapers/            # 13 custom wallpaper images
+│   │   └── ...
 │   ├── src/
 │   │   ├── components/
-│   │   ├── pages/
-│   │   ├── store/
-│   │   ├── lib/
-│   │   └── ...
-│   │
-│   ├── public/
+│   │   │   ├── auth/              # Auth UI components
+│   │   │   ├── chat/              # ChatSidebar, ChatHeader, MessageList, ChatComposer, etc.
+│   │   │   ├── AppLogo.jsx
+│   │   │   ├── PageLoader.jsx
+│   │   │   ├── ThemePresetPicker.jsx
+│   │   │   ├── ThemeToggle.jsx
+│   │   │   └── WallpaperPicker.jsx
+│   │   ├── context/               # ThemeContext, WallpaperContext
+│   │   ├── data/                  # Theme presets & wallpapers metadata
+│   │   ├── hooks/                 # useKeyboardSound, useMediaQuery, useScrollToBottom, useSelectedConversation
+│   │   ├── lib/                   # axios.js, imagekit.js, sound.js, utils.js
+│   │   ├── pages/                 # AuthPage.jsx, ChatPage.jsx
+│   │   ├── store/                 # useAuthStore.js, useChatStore.js
+│   │   ├── styles/                # heroui-theme-presets.css
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── .env
 │   ├── package.json
-│   └── ...
-│
-├── .gitignore
-└── README.md
+│   └── vite.config.js
+├── Dockerfile
+├── .dockerignore
+└── README.MD
+```
 
-The exact folder structure may vary depending on the current version of the project.
+---
 
-⚙️ Installation & Setup
-1. Clone the Repository
+## 🔐 Environment Variables
+
+### Backend (`backend/.env`)
+
+```env
+PORT=3000
+NODE_ENV=development
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/Chatify?retryWrites=true&w=majority
+CLERK_PUBLISHABLE_KEY=<your_clerk_publishable_key>
+CLERK_SECRET_KEY=<your_clerk_secret_key>
+CLERK_WEBHOOK_SIGNING_SECRET=<your_clerk_webhook_signing_secret>
+IMAGEKIT_PRIVATE_KEY=<your_imagekit_private_key>
+FRONTEND_URL=http://localhost:5173
+```
+
+> **Note on `MONGO_URI`:** Always include a dedicated database name (e.g., `/Chatify`) in your MongoDB Atlas URI so your app does not default to the shared `test` database. As a safeguard, `connectDB` also defaults `dbName` to `"Chatify"` when no database name is present in `MONGO_URI`.
+
+### Frontend (`frontend/.env`)
+
+```env
+VITE_CLERK_PUBLISHABLE_KEY=<your_clerk_publishable_key>
+# Optional: only needed if frontend and backend are deployed on separate origins
+# VITE_API_URL=https://your-backend-url.onrender.com
+```
+
+> **Is a backend port needed in `frontend/.env`?**
+> No, not for local development or single-server (Docker) deployments:
+> - In **development**, `axios.js` and `useAuthStore.js` automatically point to `http://localhost:3000` (if you change `PORT` in `backend/.env`, set `VITE_API_URL=http://localhost:<PORT>` in `frontend/.env`).
+> - In **production monolith (Docker)**, the frontend is served by Express on the same origin, so relative `/api` and `/` paths are used automatically.
+> - In **split deployments** (e.g., Vercel frontend + Render backend), set `VITE_API_URL` to your deployed backend URL.
+
+---
+
+## ⚙️ Installation & Local Setup
+
+### 1. Clone the repository
+```bash
 git clone https://github.com/Ansh-choudhary08/Chatify.git
-2. Navigate to the Project
 cd Chatify
-🔧 Backend Setup
+```
 
-Navigate to the backend:
-
+### 2. Backend setup
+```bash
 cd backend
-
-Install dependencies:
-
 npm install
-
-Create a .env file inside the backend directory:
-
-PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-NODE_ENV=development
-
-Start the backend server:
-
 npm run dev
-🎨 Frontend Setup
+```
 
-Open another terminal and navigate to the frontend:
+*(Optional)* Seed sample users into MongoDB:
+```bash
+npm run db:seed
+```
 
+### 3. Frontend setup
+Open a new terminal:
+```bash
 cd frontend
-
-Install dependencies:
-
 npm install
-
-Create the required environment file:
-
-VITE_API_URL=http://localhost:5000
-
-Start the frontend:
-
 npm run dev
+```
 
-The application will be available at the local development URL provided by Vite.
+The frontend runs on `http://localhost:5173` and connects to the backend on `http://localhost:3000`.
 
-🔐 Environment Variables
+---
 
-Do not commit .env files or secret credentials to GitHub.
+## 📡 API & Webhook Endpoints
 
-Backend
-PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-NODE_ENV=development
-Frontend
-VITE_API_URL=your_backend_url
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `GET` | `/health` | Public | Health check endpoint |
+| `POST` | `/api/webhooks/clerk` | Clerk Signature | Syncs `user.created`, `user.updated`, `user.deleted` events |
+| `GET` | `/api/auth/check` | Protected | Returns the authenticated MongoDB user |
+| `GET` | `/api/messages/users` | Protected | Returns all users except the logged-in user |
+| `GET` | `/api/messages/conversations` | Protected | Returns recent chat partners sorted by latest message |
+| `GET` | `/api/messages/:id` | Protected | Returns message history with user `:id` |
+| `POST` | `/api/messages/send/:id` | Protected | Sends text and/or media (`media` form field) to user `:id` |
 
-Add environment files to .gitignore:
+---
 
-.env
-.env.local
-.env.production
-🌐 Deployment
+## 🌐 Deployment
 
-Chatify is deployed using:
+### Option A: Docker Monolith (Recommended)
+Build and run from the repository root using the included `Dockerfile`:
+```bash
+docker build --build-arg VITE_CLERK_PUBLISHABLE_KEY=<your_clerk_publishable_key> -t chatify .
+docker run -p 3001:3001 --env-file backend/.env chatify
+```
 
-Frontend: Vercel
-Backend: Render
-Database: MongoDB Atlas
-🔗 Live Application
+### Option B: Separate Frontend & Backend (e.g., Vercel + Render)
+1. Deploy `backend/` to Render with all backend environment variables (`FRONTEND_URL` set to your Vercel URL, without a trailing slash).
+2. Deploy `frontend/` to Vercel with `VITE_CLERK_PUBLISHABLE_KEY` and `VITE_API_URL` set to your Render backend URL.
+3. Configure your Clerk Webhook endpoint to `https://<your-backend-url>/api/webhooks/clerk` (optional, as `protectRoute` also auto-syncs logged-in users).
 
-Frontend:
-https://chatify-frontend-chi.vercel.app/
+---
 
-Backend:
-https://chatify-backend-xxxx.onrender.com/
+## 👨‍💻 Author
 
-Replace the backend URL above with the exact Render URL if it differs from the current deployment.
-
-🧪 API Testing
-
-Backend APIs can be tested using Postman.
-
-Example API categories:
-
-Authentication
-├── Signup
-├── Login
-├── Logout
-└── Get Current User
-
-Users
-├── Get Users
-└── Update Profile
-
-Messages
-├── Get Messages
-└── Send Message
-🔒 Security Considerations
-
-Chatify implements several security-related practices:
-
-Authentication using secure cookies
-Protected API routes
-Rate limiting
-Environment variables for secrets
-Backend validation
-CORS configuration for production deployment
-🚀 Key Learning Outcomes
-
-Through this project, I gained practical experience with:
-
-Building a complete MERN stack application
-Designing REST APIs using Express.js
-Working with MongoDB
-Implementing authentication
-Managing authentication state on the frontend
-Implementing real-time communication with Socket.IO
-Connecting React with a Node.js backend
-Handling production CORS and cookies
-Deploying frontend and backend separately
-Debugging production deployment issues
-Using Git and GitHub for version control
-🔮 Future Improvements
-
-Potential improvements include:
-
-📎 File and image sharing
-🎤 Voice messages
-👥 Group conversations
-✍️ Typing indicators
-✅ Message read receipts
-🔔 Push notifications
-🔎 Message search
-🗑️ Delete/edit messages
-🌙 Dark/light theme customization
-📱 Improved mobile experience
-👨‍💻 Author
-Ansh Choudhary
-
-GitHub:
-https://github.com/Ansh-choudhary08
-
-Portfolio:
-https://ansh-choudhary-portfolio.netlify.app/
-
-⭐ Support
-
-If you found this project useful, consider giving the repository a ⭐ on GitHub!
-
-
-**One important thing:** I intentionally left the Render backend URL as a placeholder because I don't have the exact URL in the current context. Your known GitHub repository is:
-
-`https://github.com/Ansh-choudhary08/Chatify.git`
-
-If you give me your **actual Chatify Vercel + Render URLs**, I can make the README completely final with 
+**Ansh Choudhary**
+- GitHub: [https://github.com/Ansh-choudhary08](https://github.com/Ansh-choudhary08)
+- Portfolio: [https://ansh-choudhary-portfolio.netlify.app/](https://ansh-choudhary-portfolio.netlify.app/)
